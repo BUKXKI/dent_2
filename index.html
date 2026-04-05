@@ -1,1525 +1,1496 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Davinci — Стоматология в Барнауле | Имплантация, Лечение, Эстетика</title>
-    <meta name="description" content="Современная стоматология в Барнауле. Без боли, честно, с гарантией. Запишитесь на бесплатную консультацию.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DaVinci — Стоматология в Барнауле | Имплантация, виниры, лечение во сне</title>
+  <meta name="description" content="Сеть стоматологий DaVinci в Барнауле. Имплантация от 21 900 ₽, лечение под седацией, своя лаборатория. Бесплатная консультация."/>
+  
+  <!-- Google Fonts с кириллицей -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+  
+  <style>
+    /* ===== CSS VARIABLES & RESET ===== */
+    :root {
+      --primary: #0F4C75;
+      --primary-dark: #0B3A5A;
+      --accent: #7DD3C0;
+      --accent-hover: #6BC4B0;
+      --bg-light: #F8FAFC;
+      --bg-white: #FFFFFF;
+      --text-dark: #1E293B;
+      --text-gray: #475569;
+      --border: #E2E8F0;
+      --shadow: 0 4px 20px rgba(15, 76, 117, 0.08);
+      --shadow-hover: 0 8px 30px rgba(15, 76, 117, 0.12);
+      --radius: 1.25rem;
+      --radius-sm: 0.75rem;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
     
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
     
-    <style>
-        /* ===== RESET & BASE ===== */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #0A2540;
-            --primary-light: #154065;
-            --accent: #00D4AA;
-            --accent-hover: #00B894;
-            --bg: #FFFFFF;
-            --bg-alt: #F8FAFC;
-            --text: #1A1A2E;
-            --text-light: #64748B;
-            --border: #E2E8F0;
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
-            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
-            --shadow-lg: 0 12px 40px rgba(0,0,0,0.15);
-            --radius-sm: 0.5rem;
-            --radius-md: 1rem;
-            --radius-lg: 1.5rem;
-            --container: 1200px;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 16px;
-            line-height: 1.6;
-            color: var(--text);
-            background: var(--bg);
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Manrope', sans-serif;
-            font-weight: 700;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .container {
-            max-width: var(--container);
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        .section {
-            padding: 5rem 0;
-        }
-
-        @media (min-width: 768px) {
-            .section {
-                padding: 6rem 0;
-            }
-        }
-
-        /* ===== ANIMATIONS ===== */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ===== BUTTONS ===== */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 1rem 2rem;
-            font-family: 'Manrope', sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
-            border-radius: var(--radius-md);
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-            white-space: nowrap;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: var(--primary);
-        }
-
-        .btn-primary:hover {
-            background: var(--accent-hover);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--primary);
-            border: 2px solid var(--primary);
-        }
-
-        .btn-outline:hover {
-            background: var(--primary);
-            color: var(--bg);
-        }
-
-        .btn-lg {
-            padding: 1.25rem 2.5rem;
-            font-size: 1.125rem;
-        }
-
-        /* ===== HEADER ===== */
-        .header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border);
-            transition: var(--transition);
-        }
-
-        .header.scrolled {
-            box-shadow: var(--shadow-sm);
-        }
-
-        .header-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 80px;
-        }
-
-        .logo {
-            font-family: 'Manrope', sans-serif;
-            font-size: 1.75rem;
-            font-weight: 800;
-            color: var(--primary);
-            letter-spacing: -0.03em;
-        }
-
-        .logo span {
-            color: var(--accent);
-        }
-
-        .nav {
-            display: none;
-            gap: 2rem;
-        }
-
-        @media (min-width: 768px) {
-            .nav {
-                display: flex;
-            }
-        }
-
-        .nav-link {
-            font-size: 0.9375rem;
-            font-weight: 500;
-            color: var(--text-light);
-            transition: var(--transition);
-        }
-
-        .nav-link:hover {
-            color: var(--primary);
-        }
-
-        .header-contacts {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .header-phone {
-            font-family: 'Manrope', sans-serif;
-            font-weight: 600;
-            color: var(--primary);
-            font-size: 0.9375rem;
-        }
-
-        @media (min-width: 768px) {
-            .header-phone {
-                font-size: 1rem;
-            }
-        }
-
-        .header-phone:hover {
-            color: var(--accent-hover);
-        }
-
-        .mobile-menu-btn {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 0.5rem;
-        }
-
-        @media (min-width: 768px) {
-            .mobile-menu-btn {
-                display: none;
-            }
-        }
-
-        .mobile-menu-btn span {
-            width: 24px;
-            height: 2px;
-            background: var(--primary);
-            transition: var(--transition);
-        }
-
-        /* ===== HERO ===== */
-        .hero {
-            padding-top: 140px;
-            padding-bottom: 4rem;
-            background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 80%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(0, 212, 170, 0.08) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .hero-inner {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        @media (min-width: 992px) {
-            .hero-inner {
-                grid-template-columns: 1.1fr 0.9fr;
-                gap: 4rem;
-            }
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            background: rgba(0, 212, 170, 0.1);
-            color: var(--accent-hover);
-            font-size: 0.875rem;
-            font-weight: 600;
-            border-radius: 50px;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-badge svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        .hero-title {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-        }
-
-        @media (min-width: 768px) {
-            .hero-title {
-                font-size: 3.5rem;
-            }
-        }
-
-        @media (min-width: 992px) {
-            .hero-title {
-                font-size: 4rem;
-            }
-        }
-
-        .hero-title span {
-            color: var(--accent-hover);
-        }
-
-        .hero-subtitle {
-            font-size: 1.125rem;
-            color: var(--text-light);
-            margin-bottom: 2rem;
-            max-width: 540px;
-        }
-
-        @media (min-width: 768px) {
-            .hero-subtitle {
-                font-size: 1.25rem;
-            }
-        }
-
-        .hero-cta {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        @media (min-width: 768px) {
-            .hero-cta {
-                flex-direction: row;
-                align-items: center;
-            }
-        }
-
-        .hero-trust {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-            margin-top: 3rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border);
-        }
-
-        .trust-item {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .trust-number {
-            font-family: 'Manrope', sans-serif;
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        .trust-label {
-            font-size: 0.875rem;
-            color: var(--text-light);
-        }
-
-        .hero-image {
-            position: relative;
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .hero-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .hero-float {
-            position: absolute;
-            bottom: 2rem;
-            left: -1rem;
-            background: var(--bg);
-            padding: 1rem 1.5rem;
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-md);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        @media (min-width: 768px) {
-            .hero-float {
-                left: -2rem;
-            }
-        }
-
-        .hero-float-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-        }
-
-        .hero-float-text {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--primary);
-        }
-
-        /* ===== PROBLEMS ===== */
-        .problems {
-            background: var(--bg-alt);
-        }
-
-        .section-header {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 3rem;
-        }
-
-        .section-label {
-            display: inline-block;
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--accent-hover);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 1rem;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-
-        @media (min-width: 768px) {
-            .section-title {
-                font-size: 2.5rem;
-            }
-        }
-
-        .section-subtitle {
-            font-size: 1.125rem;
-            color: var(--text-light);
-        }
-
-        .problems-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-        }
-
-        @media (min-width: 768px) {
-            .problems-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (min-width: 992px) {
-            .problems-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
-
-        .problem-card {
-            background: var(--bg);
-            padding: 2rem;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-            transition: var(--transition);
-        }
-
-        .problem-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .problem-icon {
-            width: 48px;
-            height: 48px;
-            background: rgba(0, 212, 170, 0.1);
-            border-radius: var(--radius-sm);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.25rem;
-            color: var(--accent-hover);
-        }
-
-        .problem-icon svg {
-            width: 24px;
-            height: 24px;
-        }
-
-        .problem-title {
-            font-size: 1.125rem;
-            color: var(--primary);
-            margin-bottom: 0.75rem;
-        }
-
-        .problem-text {
-            font-size: 0.9375rem;
-            color: var(--text-light);
-        }
-
-        /* ===== SOLUTION ===== */
-        .solution-inner {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        @media (min-width: 992px) {
-            .solution-inner {
-                grid-template-columns: 0.9fr 1.1fr;
-                gap: 5rem;
-            }
-        }
-
-        .solution-image {
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .solution-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .solution-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .solution-item {
-            display: flex;
-            gap: 1rem;
-            align-items: flex-start;
-        }
-
-        .solution-check {
-            width: 24px;
-            height: 24px;
-            background: var(--accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        .solution-check svg {
-            width: 14px;
-            height: 14px;
-            color: var(--primary);
-        }
-
-        .solution-item h4 {
-            font-size: 1.125rem;
-            color: var(--primary);
-            margin-bottom: 0.25rem;
-        }
-
-        .solution-item p {
-            font-size: 0.9375rem;
-            color: var(--text-light);
-        }
-
-        /* ===== ADVANTAGES ===== */
-        .advantages {
-            background: var(--primary);
-            color: var(--bg);
-        }
-
-        .advantages .section-label {
-            color: var(--accent);
-        }
-
-        .advantages .section-title {
-            color: var(--bg);
-        }
-
-        .advantages .section-subtitle {
-            color: rgba(255, 255, 255, 0.7);
-        }
-
-        .advantages-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-        }
-
-        @media (min-width: 768px) {
-            .advantages-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        .advantage-card {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 2.5rem;
-            border-radius: var(--radius-md);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: var(--transition);
-        }
-
-        .advantage-card:hover {
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateY(-4px);
-        }
-
-        .advantage-number {
-            font-family: 'Manrope', sans-serif;
-            font-size: 3rem;
-            font-weight: 800;
-            color: var(--accent);
-            line-height: 1;
-            margin-bottom: 1rem;
-        }
-
-        .advantage-title {
-            font-size: 1.25rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .advantage-text {
-            font-size: 0.9375rem;
-            color: rgba(255, 255, 255, 0.7);
-        }
-
-        /* ===== SERVICES ===== */
-        .services-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-        }
-
-        @media (min-width: 768px) {
-            .services-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (min-width: 992px) {
-            .services-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        .service-card {
-            background: var(--bg);
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-            overflow: hidden;
-            transition: var(--transition);
-        }
-
-        .service-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .service-image {
-            height: 200px;
-            overflow: hidden;
-        }
-
-        .service-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
-        }
-
-        .service-card:hover .service-image img {
-            transform: scale(1.05);
-        }
-
-        .service-content {
-            padding: 1.5rem;
-        }
-
-        .service-title {
-            font-size: 1.25rem;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .service-text {
-            font-size: 0.9375rem;
-            color: var(--text-light);
-            margin-bottom: 1rem;
-        }
-
-        .service-price {
-            font-family: 'Manrope', sans-serif;
-            font-size: 1.125rem;
-            font-weight: 700;
-            color: var(--accent-hover);
-        }
-
-        .service-price span {
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: var(--text-light);
-        }
-
-        /* ===== REVIEWS ===== */
-        .reviews {
-            background: var(--bg-alt);
-        }
-
-        .reviews-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-        }
-
-        @media (min-width: 768px) {
-            .reviews-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        .review-card {
-            background: var(--bg);
-            padding: 2rem;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-        }
-
-        .review-stars {
-            display: flex;
-            gap: 0.25rem;
-            margin-bottom: 1rem;
-            color: #FBBF24;
-        }
-
-        .review-stars svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .review-text {
-            font-size: 1rem;
-            color: var(--text);
-            margin-bottom: 1.5rem;
-            font-style: italic;
-        }
-
-        .review-author {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .review-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Manrope', sans-serif;
-            font-weight: 700;
-            color: var(--primary);
-            font-size: 1.125rem;
-        }
-
-        .review-info h5 {
-            font-size: 1rem;
-            color: var(--primary);
-            margin-bottom: 0.25rem;
-        }
-
-        .review-info p {
-            font-size: 0.875rem;
-            color: var(--text-light);
-        }
-
-        /* ===== ABOUT ===== */
-        .about-inner {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        @media (min-width: 992px) {
-            .about-inner {
-                grid-template-columns: 1.1fr 0.9fr;
-                gap: 5rem;
-            }
-        }
-
-        .about-text h3 {
-            font-size: 1.5rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-
-        .about-text p {
-            font-size: 1rem;
-            color: var(--text-light);
-            margin-bottom: 1.5rem;
-        }
-
-        .about-features {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .about-feature {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .about-feature svg {
-            width: 20px;
-            height: 20px;
-            color: var(--accent-hover);
-            flex-shrink: 0;
-        }
-
-        .about-feature span {
-            font-size: 0.9375rem;
-            color: var(--text);
-            font-weight: 500;
-        }
-
-        .about-image {
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .about-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* ===== FAQ ===== */
-        .faq {
-            background: var(--bg-alt);
-        }
-
-        .faq-list {
-            max-width: 800px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .faq-item {
-            background: var(--bg);
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-            overflow: hidden;
-        }
-
-        .faq-question {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 1.5rem;
-            background: none;
-            border: none;
-            cursor: pointer;
-            text-align: left;
-            font-family: 'Manrope', sans-serif;
-            font-size: 1.125rem;
-            font-weight: 600;
-            color: var(--primary);
-            transition: var(--transition);
-        }
-
-        .faq-question:hover {
-            background: var(--bg-alt);
-        }
-
-        .faq-icon {
-            width: 24px;
-            height: 24px;
-            background: var(--accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-left: 1rem;
-            transition: var(--transition);
-        }
-
-        .faq-icon svg {
-            width: 14px;
-            height: 14px;
-            color: var(--primary);
-            transition: var(--transition);
-        }
-
-        .faq-item.active .faq-icon {
-            background: var(--primary);
-        }
-
-        .faq-item.active .faq-icon svg {
-            transform: rotate(45deg);
-        }
-
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
-        }
-
-        .faq-answer-inner {
-            padding: 0 1.5rem 1.5rem;
-            font-size: 1rem;
-            color: var(--text-light);
-        }
-
-        .faq-item.active .faq-answer {
-            max-height: 300px;
-        }
-
-        /* ===== CTA ===== */
-        .cta {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-            color: var(--bg);
-            text-align: center;
-        }
-
-        .cta-inner {
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .cta-title {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        @media (min-width: 768px) {
-            .cta-title {
-                font-size: 2.5rem;
-            }
-        }
-
-        .cta-text {
-            font-size: 1.125rem;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 2rem;
-        }
-
-        .cta-contacts {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-top: 2rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        @media (min-width: 768px) {
-            .cta-contacts {
-                flex-direction: row;
-                justify-content: center;
-                align-items: center;
-            }
-        }
-
-        .cta-contact {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-size: 1.125rem;
-            font-weight: 600;
-            color: var(--bg);
-            transition: var(--transition);
-        }
-
-        .cta-contact:hover {
-            color: var(--accent);
-        }
-
-        .cta-contact svg {
-            width: 20px;
-            height: 20px;
-            color: var(--accent);
-        }
-
-        /* ===== FOOTER ===== */
-        .footer {
-            background: var(--primary);
-            color: var(--bg);
-            padding: 3rem 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .footer-inner {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-        }
-
-        @media (min-width: 768px) {
-            .footer-inner {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        .footer-brand p {
-            font-size: 0.9375rem;
-            color: rgba(255, 255, 255, 0.7);
-            margin-top: 1rem;
-        }
-
-        .footer-title {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            color: var(--accent);
-        }
-
-        .footer-links {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-
-        .footer-link {
-            font-size: 0.9375rem;
-            color: rgba(255, 255, 255, 0.7);
-            transition: var(--transition);
-        }
-
-        .footer-link:hover {
-            color: var(--accent);
-        }
-
-        .footer-bottom {
-            margin-top: 3rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            text-align: center;
-            font-size: 0.875rem;
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        /* ===== MOBILE STICKY CTA ===== */
-        .mobile-cta {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            z-index: 999;
-            background: var(--bg);
-            padding: 1rem 1.5rem;
-            border-top: 1px solid var(--border);
-            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
-            display: flex;
-            gap: 1rem;
-        }
-
-        @media (min-width: 768px) {
-            .mobile-cta {
-                display: none;
-            }
-        }
-
-        .mobile-cta .btn {
-            flex: 1;
-        }
-
-        /* ===== SCROLL TO TOP ===== */
-        .scroll-top {
-            position: fixed;
-            bottom: 100px;
-            right: 2rem;
-            width: 48px;
-            height: 48px;
-            background: var(--accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition);
-            z-index: 998;
-            border: none;
-            box-shadow: var(--shadow-md);
-        }
-
-        @media (min-width: 768px) {
-            .scroll-top {
-                bottom: 120px;
-            }
-        }
-
-        .scroll-top.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .scroll-top:hover {
-            background: var(--accent-hover);
-            transform: translateY(-2px);
-        }
-
-        .scroll-top svg {
-            width: 20px;
-            height: 20px;
-            color: var(--primary);
-        }
-    </style>
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--bg-white);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    img { max-width: 100%; height: auto; display: block; }
+    
+    a { text-decoration: none; color: inherit; transition: var(--transition); }
+    ul { list-style: none; }
+    
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--primary);
+    }
+    
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: -0.02em;
+    }
+    
+    h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      margin-bottom: 1rem;
+    }
+    
+    h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .subtitle {
+      font-size: 1.25rem;
+      color: var(--text-gray);
+      margin-bottom: 2rem;
+      max-width: 60ch;
+    }
+    
+    /* ===== LAYOUT ===== */
+    .container {
+      width: min(92%, 1200px);
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    
+    section {
+      padding: clamp(4rem, 8vw, 6rem) 0;
+    }
+    
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3.5rem;
+    }
+    
+    .section-header h2 { margin-bottom: 1rem; }
+    
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      font-weight: 600;
+      font-size: 1.0625rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      white-space: nowrap;
+    }
+    
+    .btn-primary {
+      background: var(--accent);
+      color: var(--primary);
+    }
+    
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--bg-white);
+    }
+    
+    .btn-phone {
+      background: var(--primary);
+      color: var(--bg-white);
+    }
+    
+    .btn-phone:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    
+    /* ===== HERO SECTION ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--bg-white);
+      position: relative;
+      overflow: hidden;
+      padding: clamp(5rem, 10vw, 8rem) 0;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%237DD3C0" opacity="0.1"/><circle cx="80" cy="40" r="1.5" fill="%237DD3C0" opacity="0.1"/><circle cx="40" cy="80" r="2.5" fill="%237DD3C0" opacity="0.08"/></svg>');
+      background-size: 400px;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+    
+    @media (min-width: 900px) {
+      .hero-content {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 3rem;
+      }
+    }
+    
+    .hero h1 {
+      color: var(--bg-white);
+      margin-bottom: 1.25rem;
+    }
+    
+    .hero .subtitle {
+      color: rgba(255,255,255,0.95);
+      font-size: 1.3rem;
+    }
+    
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    
+    .hero-trust {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+    }
+    
+    .trust-item svg {
+      width: 20px; height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    
+    .hero-image {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-hover);
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, #1a5f7a, #0f4c75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .hero-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.95;
+    }
+    
+    .hero-badge {
+      position: absolute;
+      bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+      background: var(--bg-white);
+      color: var(--primary);
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    
+    .hero-badge small {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-gray);
+      margin-top: 0.25rem;
+      font-weight: 400;
+    }
+    
+    /* ===== PROBLEMS SECTION ===== */
+    .problems {
+      background: var(--bg-light);
+    }
+    
+    .problems-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    
+    @media (min-width: 700px) {
+      .problems-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (min-width: 1000px) {
+      .problems-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    .problem-card {
+      background: var(--bg-white);
+      padding: 1.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    
+    .problem-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+    
+    .problem-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+    
+    .problem-card h4 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* ===== SOLUTION SECTION ===== */
+    .solution {
+      background: var(--bg-white);
+    }
+    
+    .solution-grid {
+      display: grid;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    
+    @media (min-width: 900px) {
+      .solution-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    .solution-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #e0f2f1, #b2dfdb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--primary);
+    }
+    
+    .solution-list {
+      display: grid;
+      gap: 1.25rem;
+    }
+    
+    .solution-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    
+    .solution-item svg {
+      width: 24px; height: 24px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+    
+    /* ===== ADVANTAGES SECTION ===== */
+    .advantages {
+      background: var(--primary);
+      color: var(--bg-white);
+    }
+    
+    .advantages .section-header h2,
+    .advantages .section-header .subtitle {
+      color: var(--bg-white);
+    }
+    
+    .advantages-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    
+    @media (min-width: 700px) {
+      .advantages-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (min-width: 1000px) {
+      .advantages-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    .advantage-card {
+      background: rgba(255,255,255,0.08);
+      padding: 2rem 1.5rem;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: var(--transition);
+    }
+    
+    .advantage-card:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-4px);
+    }
+    
+    .advantage-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+    
+    .advantage-card h4 {
+      color: var(--bg-white);
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .advantage-card p {
+      color: rgba(255,255,255,0.9);
+      font-size: 0.95rem;
+    }
+    
+    /* ===== SERVICES SECTION ===== */
+    .services-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    
+    @media (min-width: 700px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (min-width: 1000px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+    }
+    
+    .service-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .service-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-4px);
+    }
+    
+    .service-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    
+    .service-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .service-card p {
+      color: var(--text-gray);
+      font-size: 0.95rem;
+      flex-grow: 1;
+    }
+    
+    .service-price {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+    }
+    
+    .service-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* ===== PROOF SECTION ===== */
+    .proof {
+      background: var(--bg-light);
+    }
+    
+    .stats-grid {
+      display: grid;
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    
+    @media (min-width: 700px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .stat-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+    
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+      font-size: 1.1rem;
+      color: var(--text-gray);
+      font-weight: 500;
+    }
+    
+    .reviews {
+      display: grid;
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    @media (min-width: 700px) {
+      .reviews {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    .review-card {
+      background: var(--bg-white);
+      padding: 1.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .review-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg-white);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    
+    .review-author {
+      font-weight: 600;
+      color: var(--primary);
+    }
+    
+    .review-case {
+      font-size: 0.9rem;
+      color: var(--text-gray);
+    }
+    
+    .review-text {
+      color: var(--text-gray);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    
+    .review-stars {
+      color: var(--accent);
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+    }
+    
+    /* ===== ABOUT SECTION ===== */
+    .about-grid {
+      display: grid;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    
+    @media (min-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    .about-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #e0f2f1, #b2dfdb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--primary);
+    }
+    
+    .about-list {
+      display: grid;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    
+    .about-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+    
+    .about-item svg {
+      width: 20px; height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+    
+    .about-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+    }
+    
+    .tech-badge {
+      background: var(--bg-light);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    
+    /* ===== FAQ SECTION ===== */
+    .faq {
+      background: var(--bg-light);
+    }
+    
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1rem;
+    }
+    
+    .faq-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    
+    .faq-question {
+      width: 100%;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .faq-question:hover {
+      background: var(--bg-light);
+    }
+    
+    .faq-question svg {
+      width: 20px; height: 20px;
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+    
+    .faq-item.active .faq-question svg {
+      transform: rotate(180deg);
+    }
+    
+    .faq-answer {
+      padding: 0 1.5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      color: var(--text-gray);
+    }
+    
+    .faq-item.active .faq-answer {
+      padding: 0 1.5rem 1.25rem;
+      max-height: 500px;
+    }
+    
+    /* ===== CTA SECTION ===== */
+    .cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--bg-white);
+      text-align: center;
+    }
+    
+    .cta h2 {
+      color: var(--bg-white);
+      margin-bottom: 1rem;
+    }
+    
+    .cta .subtitle {
+      color: rgba(255,255,255,0.95);
+      margin: 0 auto 2.5rem;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .cta-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem 2.5rem;
+      font-size: 1.05rem;
+    }
+    
+    .cta-contacts a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--bg-white);
+      opacity: 0.95;
+    }
+    
+    .cta-contacts a:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+    
+    .cta-contacts svg {
+      width: 20px; height: 20px;
+      color: var(--accent);
+    }
+    
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.9);
+      padding: 3rem 0 2rem;
+      font-size: 0.95rem;
+    }
+    
+    .footer-grid {
+      display: grid;
+      gap: 2rem;
+    }
+    
+    @media (min-width: 700px) {
+      .footer-grid {
+        grid-template-columns: 1.2fr 1fr 1fr;
+      }
+    }
+    
+    .footer-brand h3 {
+      color: var(--bg-white);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .footer-contacts {
+      display: grid;
+      gap: 0.75rem;
+    }
+    
+    .footer-contacts a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgba(255,255,255,0.95);
+    }
+    
+    .footer-contacts a:hover {
+      color: var(--accent);
+    }
+    
+    .footer-contacts svg {
+      width: 18px; height: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    
+    .footer-nav h4 {
+      color: var(--bg-white);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    
+    .footer-nav ul {
+      display: grid;
+      gap: 0.5rem;
+    }
+    
+    .footer-nav a {
+      opacity: 0.95;
+    }
+    
+    .footer-nav a:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+    
+    .footer-bottom {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      text-align: center;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+    
+    .footer-bottom a {
+      color: var(--accent);
+    }
+    
+    /* ===== MOBILE STICKY CTA ===== */
+    .mobile-cta {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--bg-white);
+      padding: 0.75rem 1rem;
+      box-shadow: 0 -2px 20px rgba(15,76,117,0.1);
+      display: flex;
+      gap: 0.75rem;
+      z-index: 100;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+    
+    .mobile-cta.visible {
+      transform: translateY(0);
+    }
+    
+    .mobile-cta .btn {
+      flex: 1;
+      padding: 0.875rem 1rem;
+      font-size: 1rem;
+    }
+    
+    @media (min-width: 768px) {
+      .mobile-cta { display: none; }
+    }
+    
+    /* ===== ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* ===== UTILS ===== */
+    .text-center { text-align: center; }
+    .text-accent { color: var(--accent); }
+    .mb-1 { margin-bottom: 1rem; }
+    .mb-2 { margin-bottom: 2rem; }
+    
+    /* ===== ACCESSIBILITY ===== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+    
+    /* ===== FOCUS STATES ===== */
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  </style>
 </head>
 <body>
-    <!-- Header -->
-    <header class="header" id="header">
-        <div class="container">
-            <div class="header-inner">
-                <a href="#" class="logo">Davin<span>ci</span></a>
-                
-                <nav class="nav">
-                    <a href="#services" class="nav-link">Услуги</a>
-                    <a href="#advantages" class="nav-link">Преимущества</a>
-                    <a href="#reviews" class="nav-link">Отзывы</a>
-                    <a href="#faq" class="nav-link">FAQ</a>
-                    <a href="#contacts" class="nav-link">Контакты</a>
-                </nav>
 
-                <div class="header-contacts">
-                    <a href="tel:+73852546687" class="header-phone">+7 (3852) 54-66-87</a>
-                    <button class="mobile-menu-btn" id="mobileMenuBtn">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-                </div>
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div>
+          <h1>Улыбка, которой вы будете гордиться</h1>
+          <p class="subtitle">Сеть стоматологий DaVinci в Барнауле. Имплантация от 21 900 ₽, лечение под седацией, своя лаборатория. Бесплатная консультация.</p>
+          
+          <div class="hero-cta">
+            <a href="tel:+73852546687" class="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Записаться на консультацию
+            </a>
+            <a href="#services" class="btn btn-outline" style="border-color: rgba(255,255,255,0.5); color: white;">
+              Посмотреть услуги
+            </a>
+          </div>
+          
+          <div class="hero-trust">
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Улыбка за 1 день
             </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Лечение во сне
+            </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Своя лаборатория
+            </div>
+          </div>
         </div>
-    </header>
-
-    <!-- Hero -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-inner">
-                <div class="hero-content fade-in">
-                    <div class="hero-badge">
-                        <svg fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                        </svg>
-                        Бесплатная консультация
-                    </div>
-                    
-                    <h1 class="hero-title">
-                        Лечим зубы <span>без боли</span> и страха
-                    </h1>
-                    
-                    <p class="hero-subtitle">
-                        Современная стоматология в Барнауле. Опытные врачи, честные цены и гарантия на все работы. Запишитесь на приём сегодня — улыбнётесь завтра.
-                    </p>
-                    
-                    <div class="hero-cta">
-                        <a href="tel:+73852546687" class="btn btn-primary btn-lg">
-                            Записаться на приём
-                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
-                            </svg>
-                        </a>
-                        <a href="#services" class="btn btn-outline btn-lg">
-                            Смотреть услуги
-                        </a>
-                    </div>
-
-                    <div class="hero-trust">
-                        <div class="trust-item">
-                            <span class="trust-number">15+</span>
-                            <span class="trust-label">лет опыта</span>
-                        </div>
-                        <div class="trust-item">
-                            <span class="trust-number">8000+</span>
-                            <span class="trust-label">пациентов</span>
-                        </div>
-                        <div class="trust-item">
-                            <span class="trust-number">100%</span>
-                            <span class="trust-label">гарантия</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="hero-image fade-in">
-                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&h=600&fit=crop" alt="Стоматология Davinci" loading="lazy">
-                    <div class="hero-float">
-                        <div class="hero-float-icon">
-                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                            </svg>
-                        </div>
-                        <div class="hero-float-text">
-                            Принимаем<br>сегодня
-                        </div>
-                    </div>
-                </div>
-            </div>
+        
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f72?auto=format&fit=crop&w=800&q=80" alt="Стоматология DaVinci — современное оборудование" loading="lazy">
+          <div class="hero-badge">
+            🦷 2 клиники в Барнауле
+            <small>ул. Партизанская, 40 | ул. Попова, 161</small>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Problems -->
-    <section class="section problems">
-        <div class="container">
-            <div class="section-header fade-in">
-                <span class="section-label">Знакомо?</span>
-                <h2 class="section-title">Откладываете визит к стоматологу?</h2>
-                <p class="section-subtitle">Мы понимаем ваши страхи и знаем, как их преодолеть</p>
-            </div>
-
-            <div class="problems-grid">
-                <div class="problem-card fade-in">
-                    <div class="problem-icon">
-                        <svg fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
-                        </svg>
-                    </div>
-                    <h3 class="problem-title">Боитесь боли</h3>
-                    <p class="problem-text">Представления о лечении из прошлого, когда анестезия была слабой</p>
-                </div>
-
-                <div class="problem-card fade-in">
-                    <div class="problem-icon">
-                        <svg fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
-                        </svg>
-                    </div>
-                    <h3 class="problem-title">Не доверяете врачам</h3>
-                    <p class="problem-text">Негативный опыт, навязывание лишних услуг, скрытые платежи</p>
-                </div>
-
-                <div class="problem-card fade-in">
-                    <div class="problem-icon">
-                        <svg fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
-                        </svg>
-                    </div>
-                    <h3 class="problem-title">Дорого</h3>
-                    <p class="problem-text">Цены кусаются, а рассрочки нет. Приходится откладывать лечение</p>
-                </div>
-
-                <div class="problem-card fade-in">
-                    <div class="problem-icon">
-                        <svg fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
-                        </svg>
-                    </div>
-                    <h3 class="problem-title">Нет времени</h3>
-                    <p class="problem-text">Очереди, неудобная запись, долгие приёмы — жизнь слишком коротка</p>
-                </div>
-            </div>
+  <!-- ===== PROBLEMS SECTION ===== -->
+  <section class="problems">
+    <div class="container">
+      <div class="section-header">
+        <h2>Знакомо?</h2>
+        <p class="subtitle">Мы понимаем ваши переживания и знаем, как помочь</p>
+      </div>
+      
+      <div class="problems-grid">
+        <div class="problem-card fade-in">
+          <div class="problem-icon">😰</div>
+          <h4>Боюсь боли и стоматологов</h4>
+          <p>Лечим под седацией и с микроскопом — комфортно, без стресса, как во сне.</p>
         </div>
-    </section>
-
-    <!-- Solution -->
-    <section class="section solution">
-        <div class="container">
-            <div class="solution-inner">
-                <div class="solution-image fade-in">
-                    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&h=600&fit=crop" alt="Современное оборудование" loading="lazy">
-                </div>
-
-                <div class="solution-content fade-in">
-                    <span class="section-label">Почему Davinci</span>
-                    <h2 class="section-title">Лечение, после которого возвращаются</h2>
-                    <p class="section-subtitle" style="margin-bottom: 2rem;">
-                        Мы создали клинику, в которую хочется приходить. Без боли, без страха, без переплат.
-                    </p>
-
-                    <div class="solution-list">
-                        <div class="solution-item">
-                            <div class="solution-check">
-                                <svg fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h4>Анестезия нового поколения</h4>
-                                <p>Вы не почувствуете даже укола. Работаем с самыми тревожными пациентами</p>
-                            </div>
-                        </div>
-
-                        <div class="solution-item">
-                            <div class="solution-check">
-                                <svg fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h4>Честный прайс до лечения</h4>
-                                <p>Никаких сюрпризов. Показываем полную стоимость до начала работ</p>
-                            </div>
-                        </div>
-
-                        <div class="solution-item">
-                            <div class="solution-check">
-                                <svg fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h4>Запись в день обращения</h4>
-                                <p>Примем срочно, если болит. Или подберём удобное время для планового визита</p>
-                            </div>
-                        </div>
-
-                        <div class="solution-item">
-                            <div class="solution-check">
-                                <svg fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h4>Гарантия на все работы</h4>
-                                <p>Исправим бесплатно, если что-то пойдёт не так. Прописываем в договоре</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        
+        <div class="problem-card fade-in">
+          <div class="problem-icon">💸</div>
+          <h4>Не понимаю, за что плачу</h4>
+          <p>Показываем план лечения с ценами заранее. Никаких скрытых доплат.</p>
         </div>
-    </section>
-
-    <!-- Advantages -->
-    <section class="section advantages" id="advantages">
-        <div class="container">
-            <div class="section-header fade-in">
-                <span class="section-label">Преимущества</span>
-                <h2 class="section-title">Почему 8000+ пациентов выбрали нас</h2>
-                <p class="section-subtitle">Цифры, которые говорят сами за себя</p>
-            </div>
-
-            <div class="advantages-grid">
-                <div class="advantage-card fade-in">
-                    <div class="advantage-number">15+</div>
-                    <h3 class="advantage-title">Лет успешной работы</h3>
-                    <p class="advantage-text">Лечим зубы барнаульцам с 2009 года. Знаем всё о стоматологии и о ваших страхах</p>
-                </div>
-
-                <div class="advantage-card fade-in">
-                    <div class="advantage-number">8K+</div>
-                    <h3 class="advantage-title">Довольных улыбок</h3>
-                    <p class="advantage-text">8000+ пациентов прошли лечение и рекомендуют нас друзьям и родным</p>
-                </div>
-
-                <div class="advantage-card fade-in">
-                    <div class="advantage-number">100%</div>
-                    <h3 class="advantage-title">Гарантия качества</h3>
-                    <p class="advantage-text">Используем сертифицированные материалы и даём гарантию на все работы</p>
-                </div>
-            </div>
+        
+        <div class="problem-card fade-in">
+          <div class="problem-icon">⏳</div>
+          <h4>Нет времени на долгие визиты</h4>
+          <p>Восстановление улыбки за 1 день благодаря своей лаборатории и цифровому протоколу.</p>
         </div>
-    </section>
-
-    <!-- Services -->
-    <section class="section services" id="services">
-        <div class="container">
-            <div class="section-header fade-in">
-                <span class="section-label">Услуги</span>
-                <h2 class="section-title">Всё для вашей улыбки в одной клинике</h2>
-                <p class="section-subtitle">От профилактики до сложной имплантации</p>
-            </div>
-
-            <div class="services-grid">
-                <div class="service-card fade-in">
-                    <div class="service-image">
-                        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&h=400&fit=crop" alt="Терапия" loading="lazy">
-                    </div>
-                    <div class="service-content">
-                        <h3 class="service-title">Терапия</h3>
-                        <p class="service-text">Лечение кариеса, пульпита, периодонтита. Эстетические реставрации</p>
-                        <div class="service-price">от 2 500 ₽ <span>/ лечение</span></div>
-                    </div>
-                </div>
-
-                <div class="service-card fade-in">
-                    <div class="service-image">
-                        <img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce41?w=600&h=400&fit=crop" alt="Имплантация" loading="lazy">
-                    </div>
-                    <div class="service-content">
-                        <h3 class="service-title">Имплантация</h3>
-                        <p class="service-text">Восстановление зубов имплантами Osstem, Straumann. Пожизненная гарантия</p>
-                        <div class="service-price">от 25 000 ₽ <span>/ имплант</span></div>
-                    </div>
-                </div>
-
-                <div class="service-card fade-in">
-                    <div class="service-image">
-                        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&h=400&fit=crop" alt="Протезирование" loading="lazy">
-                    </div>
-                    <div class="service-content">
-                        <h3 class="service-title">Протезирование</h3>
-                        <p class="service-text">Коронки, виниры, мосты, съёмные протезы. Керамика, цирконий, металлокерамика</p>
-                        <div class="service-price">от 15 000 ₽ <span>/ коронка</span></div>
-                    </div>
-                </div>
-
-                <div class="service-card fade-in">
-                    <div class="service-image">
-                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&h=400&fit=crop" alt="Профгигиена" loading="lazy">
-                    </div>
-                    <div class="service-content">
-                        <h3 class="service-title">Профгигиена</h3>
-                        <p class="service-text">Профессиональная чистка Air Flow, ультразвук, полировка. Удаление налёта и камня</p>
-                        <div class="service-price">4 500 ₽ <span>/ комплекс</span></div>
-                    </div>
-                </div>
-
-                <div class="service-card fade-in">
-                    <div class="service-image">
-                        <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=600&h=400&fit=crop" alt="Отбеливание" loading="lazy">
-                    </div>
-                    <div class="service-content">
-                        <h3 class="service-title">Отбеливание</h3>
-                        <p class="service-text">Профессиональное отбеливание Zoom 4. Безопасно, эффективно, до 8 тонов</p>
-                        <div class="service-price">25 000 ₽ <span>/ курс</span></div>
-                    </div>
-                </div>
-
-                <div class="service-card fade-in">
-                    <div class="service-image">
-                        <img src="https://images.unsplash.com/photo-1591866178382-cc30671a91db?w=600&h=400&fit=crop" alt="Детская стоматология" loading="lazy">
-                    </div>
-                    <div class="service-content">
-                        <h3 class="service-title">Детская стоматология</h3>
-                        <p class="service-text">Бережное лечение молочных и коренных зубов. Адаптация, без боли и слёз</p>
-                        <div class="service-price">от 2 000 ₽ <span>/ приём</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <div style="text-align: center; margin-top: 3rem;">
-                <a href="tel:+73852546687" class="btn btn-primary btn-lg">
-                    Записаться на консультацию
-                </a>
-            </div>
+        
+        <div class="problem-card fade-in">
+          <div class="problem-icon">👶</div>
+          <h4>Ребёнок боится лечить зубы</h4>
+          <p>Детские стоматологи, которые находят подход. Лечение под мультики и с подарками.</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Reviews -->
-    <section class="section reviews" id="reviews">
-        <div class="container">
-            <div class="section-header fade-in">
-                <span class="section-label">Отзывы</span>
-                <h2 class="section-title">Пациенты рекомендуют</h2>
-                <p class="section-subtitle">Реальные истории людей, которые уже доверили нам свои улыбки</p>
+  <!-- ===== SOLUTION SECTION ===== -->
+  <section class="solution">
+    <div class="container">
+      <div class="solution-grid">
+        <div class="solution-image fade-in">✨</div>
+        <div>
+          <h2>Как мы делаем лечение комфортным</h2>
+          <p class="subtitle">DaVinci — это не просто стоматология, это забота о вашем комфорте</p>
+          
+          <div class="solution-list">
+            <div class="solution-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <div>
+                <strong>Цифровой протокол</strong>
+                <p>Снимки и фото на каждом этапе — вы видите прогресс, мы контролируем качество.</p>
+              </div>
             </div>
+            <div class="solution-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <div>
+                <strong>Своя техническая лаборатория</strong>
+                <p>Коронки и виниры изготавливаем сами — быстрее, качественнее, под полным контролем.</p>
+              </div>
+            </div>
+            <div class="solution-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <div>
+                <strong>Лечение под микроскопом</strong>
+                <p>Точность до микрона — сохраняем здоровые ткани, лечим каналы без ошибок.</p>
+              </div>
+            </div>
+            <div class="solution-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <div>
+                <strong>Комфорт в кресле</strong>
+                <p>Экран над креслом: смотрите кино или наблюдайте за работой врача — как вам удобно.</p>
+              </div>
+            </div>
+          </div>
+          
+          <a href="tel:+73852546687" class="btn btn-primary" style="margin-top: 1.5rem;">
+            Записаться на бесплатную консультацию
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <div class="reviews-grid">
-                <div class="review-card fade-in">
-                    <div class="review-stars">
-                        <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    </div>
-                    <p class="review-text">«Боялась стоматологов с детства. В Davinci сделали всё без боли — я даже не поняла, когда укол поставили. Теперь хожу только сюда!»</p>
-                    <div class="review-author">
-                        <div class="review-avatar">Е</div>
-                        <div class="review-info">
-                            <h5>Елена К.</h5>
-                            <p>Имплантация</p>
-                        </div>
-                    </div>
-                </div>
+  <!-- ===== ADVANTAGES SECTION ===== -->
+  <section class="advantages">
+    <div class="container">
+      <div class="section-header">
+        <h2>Почему пациенты выбирают DaVinci</h2>
+        <p class="subtitle">Факты, а не обещания</p>
+      </div>
+      
+      <div class="advantages-grid">
+        <div class="advantage-card fade-in">
+          <div class="advantage-icon">🦷</div>
+          <h4>Улыбка за 1 день</h4>
+          <p>Одномоментная имплантация + временная коронка в день обращения. Не ходите без зуба.</p>
+        </div>
+        
+        <div class="advantage-card fade-in">
+          <div class="advantage-icon">💤</div>
+          <h4>Лечение во сне</h4>
+          <p>Седация для взрослых и детей. Просыпаетесь — а зубы уже вылечены. Без страха и боли.</p>
+        </div>
+        
+        <div class="advantage-card fade-in">
+          <div class="advantage-icon">🔬</div>
+          <h4>Своя лаборатория</h4>
+          <p>Коронки, виниры, протезы делаем сами. Контроль качества + экономия времени.</p>
+        </div>
+        
+        <div class="advantage-card fade-in">
+          <div class="advantage-icon">📱</div>
+          <h4>Прозрачные цены</h4>
+          <p>Показываем план с итоговой стоимостью до начала лечения. Никаких сюрпризов в чеке.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-                <div class="review-card fade-in">
-                    <div class="review-stars">
-                        <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    </div>
-                    <p class="review-text">«Ставил имплант. Врач — профессионал с большой буквы. Всё объяснил, показал, согласовал каждый шаг. Результатом доволен на 100%»</p>
-                    <div class="review-author">
-                        <div class="review-avatar">А</div>
-                        <div class="review-info">
-                            <h5>Алексей М.</h5>
-                            <p>Имплантация</p>
-                        </div>
-                    </div>
-                </div>
+  <!-- ===== SERVICES SECTION ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>Наши услуги</h2>
+        <p class="subtitle">От профилактики до сложной имплантации — всё в одной клинике</p>
+      </div>
+      
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <span class="service-tag">Популярно</span>
+          <div class="service-icon">🦷</div>
+          <div>
+            <h3>Имплантация</h3>
+            <p>Установка имплантов с пожизненной гарантией. Протоколы All-on-4, All-on-6 — зубы за 1 день.</p>
+            <div class="service-price">от 21 900 ₽</div>
+          </div>
+        </div>
+        
+        <div class="service-card fade-in">
+          <div class="service-icon">✨</div>
+          <div>
+            <h3>Виниры и коронки</h3>
+            <p>Эстетика и прочность. Цирконий, керамика, минимальная обточка. Своя лаборатория — быстро.</p>
+            <div class="service-price">от 17 900 ₽</div>
+          </div>
+        </div>
+        
+        <div class="service-card fade-in">
+          <span class="service-tag">Без страха</span>
+          <div class="service-icon">💤</div>
+          <div>
+            <h3>Лечение под седацией</h3>
+            <p>Комфортное лечение во сне для взрослых и детей. Просыпаетесь — а всё готово.</p>
+            <div class="service-price">от 1 490 ₽</div>
+          </div>
+        </div>
+        
+        <div class="service-card fade-in">
+          <div class="service-icon">🦷</div>
+          <div>
+            <h3>Лечение кариеса</h3>
+            <p>Под микроскопом, с изоляцией и анестезией. Сохраняем максимум здоровых тканей.</p>
+            <div class="service-price">от 5 860 ₽</div>
+          </div>
+        </div>
+        
+        <div class="service-card fade-in">
+          <div class="service-icon">👶</div>
+          <div>
+            <h3>Детская стоматология</h3>
+            <p>Специалисты, которые находят подход к детям. Лечение под мультики, с подарками.</p>
+            <div class="service-price">от 2 750 ₽</div>
+          </div>
+        </div>
+        
+        <div class="service-card fade-in">
+          <div class="service-icon">🦷</div>
+          <div>
+            <h3>Брекеты и каппы</h3>
+            <p>Исправление прикуса у взрослых и детей. Цифровая диагностика, комфортные системы.</p>
+            <div class="service-price">от 239 459 ₽</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center" style="margin-top: 2.5rem;">
+        <a href="tel:+73852546687" class="btn btn-outline">Узнать стоимость вашего лечения</a>
+      </div>
+    </div>
+  </section>
 
-                <div class="review-card fade-in">
-                    <div class="review-stars">
-                        <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07
+  <!-- ===== PROOF SECTION ===== -->
+  <section class="proof">
+    <div class="container">
+      <div class="section-header">
+        <h2>Нам доверяют улыбки</h2>
+        <p class="subtitle">Отзывы пациентов и цифры, которые говорят сами за себя</p>
+      </div>
+      
+      <div class="stats-grid">
+        <div class="stat-card fade-in">
+          <div class="stat-number">4.9</div>
+          <div class="stat-label">средний рейтинг на независимых платформах</div>
+        </div>
+        <div class="stat-card fade-in">
+          <div class="stat-number">10+</div>
+          <div class="stat-label">лет опыта команды в стоматологии</div>
+        </div>
+        <div class="stat-card fade-in">
+          <div class="stat-number">2</div>
+          <div class="stat-label">клиники в Барнауле с томографическим центром</div>
+        </div>
+      </div>
+      
+      <div class="reviews">
+        <div class="review-card fade-in">
+          <div class="review-header">
+            <div class="review-avatar">М</div>
+            <div>
+              <div class="review-author">Моника С.</div>
+              <div class="review-case">Имплантация</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Впечатлила возможность установки коронки в тот же день — ни дня без зуба! Улыбка выглядит естественно. Спасибо Красову Ю.М. за профессионализм. В клинике стильный интерьер и передовое оборудование.»</p>
+        </div>
+        
+        <div class="review-card fade-in">
+          <div class="review-header">
+            <div class="review-avatar">М</div>
+            <div>
+              <div class="review-author">Мария</div>
+              <div class="review-case">Детская стоматология</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Хожу с сыном в «Давинчи» на Партизанской. Главное — здесь сняли страх у ребенка. Жанна Евгеньевна нашла к нему подход, теперь он лечит зубки спокойно, под мультики. Лечиться под фильм — отличная идея!»</p>
+        </div>
+        
+        <div class="review-card fade-in">
+          <div class="review-header">
+            <div class="review-avatar">О</div>
+            <div>
+              <div class="review-author">Ольга М.</div>
+              <div class="review-case">Имплантация</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Отдельное спасибо Королеву А.С. за быструю и безболезненную имплантацию! Раньше думала, что всё долго и больно, а оказалось 30 минут — и ты с красивой улыбкой!»</p>
+        </div>
+        
+        <div class="review-card fade-in">
+          <div class="review-header">
+            <div class="review-avatar">И</div>
+            <div>
+              <div class="review-author">Игорь Л.</div>
+              <div class="review-case">Хирургия</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">«Хожу к Петру Сергеевичу, всё очень профессионально, быстро и безболезненно. Ставил у него имплант — всё прижилось с первого раза. Удалял зубы — тоже отлично. Однозначно рекомендую.»</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image fade-in">🏥</div>
+        <div>
+          <h2>DaVinci — команда экспертов</h2>
+          <p class="subtitle">Создаём улыбки, которым доверяют</p>
+          
+          <p>Мы объединяем опыт, современную диагностику и индивидуальный подход, чтобы вы получали комфортное, безопасное и предсказуемое лечение.</p>
+          
+          <div class="about-list">
+            <div class="about-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Команда из 20+ профильных специалистов: хирурги, ортопеды, ортодонты, детские стоматологи</span>
+            </div>
+            <div class="about-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Собственный томографический центр и зуботехническая лаборатория</span>
+            </div>
+            <div class="about-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Цифровой протокол: снимки и фото на каждом этапе лечения</span>
+            </div>
+          </div>
+          
+          <div class="about-tech">
+            <span class="tech-badge">Томограф</span>
+            <span class="tech-badge">Микроскоп</span>
+            <span class="tech-badge">Цифровой сканер</span>
+            <span class="tech-badge">Своя лаборатория</span>
+          </div>
+          
+          <a href="tel:+73852546687" class="btn btn-primary">Записаться на консультацию</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ SECTION ===== -->
+  <section class="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>Частые вопросы</h2>
+        <p class="subtitle">Ответы на то, что волнует перед визитом</p>
+      </div>
+      
+      <div class="faq-list">
+        <div class="faq-item fade-in">
+          <button class="faq-question">
+            Сколько стоит консультация?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Первичная консультация — от 990 ₽. Входит: знакомство с врачом, осмотр, обсуждение плана лечения. При начале лечения стоимость консультации может быть зачтена в счёт лечения.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item fade-in">
+          <button class="faq-question">
+            Можно ли восстановить зубы за 1 день?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Да, благодаря одномоментной имплантации с немедленной нагрузкой. Протоколы All-on-4, All-on-6 позволяют установить импланты и временный протез за один визит. Требуется предварительная диагностика.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item fade-in">
+          <button class="faq-question">
+            Больно ли лечить зубы под седацией?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Нет. Седация — это медикаментозный сон. Вы не чувствуете боли, не испытываете страха. Просыпаетесь — а лечение уже завершено. Процедуру проводит сертифицированный анестезиолог-реаниматолог.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item fade-in">
+          <button class="faq-question">
+            Какой срок службы у имплантов?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Премиальные импланты Dentium (Корея) и Astra (Швеция) имеют пожизненную гарантию производителя. Фактический срок службы — 20+ лет при соблюдении гигиены и профилактических осмотров.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item fade-in">
+          <button class="faq-question">
+            Как записаться на приём?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Позвоните +7 (3852) 54-66-87, напишите в мессенджер или оставьте заявку на сайте. Администратор подберёт удобное время и клинику (Партизанская, 40 или Попова, 161).</p>
+          </div>
+        </div>
+        
+        <div class="faq-item fade-in">
+          <button class="faq-question">
+            Есть ли рассрочка на лечение?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Да, для комплексных планов лечения (имплантация, виниры, брекеты) мы предлагаем поэтапную оплату. График платежей фиксируется в плане лечения до начала работы.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA SECTION ===== -->
+  <section class="cta" id="consultation">
+    <div class="container">
+      <h2>Готовы к улыбке, которой будете гордиться?</h2>
+      <p class="subtitle">Запишитесь на бесплатную консультацию — разберём вашу ситуацию и предложим план лечения. Без обязательств.</p>
+      
+      <div class="cta-buttons">
+        <a href="tel:+73852546687" class="btn btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +7 (3852) 54-66-87
+        </a>
+        <a href="#services" class="btn btn-outline" style="border-color: rgba(255,255,255,0.5); color: white;">
+          Посмотреть услуги
+        </a>
+      </div>
+      
+      <div class="cta-contacts">
+        <a href="tel:+73852546687">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +7 (3852) 54-66-87
+        </a>
+        <a href="https://yandex.ru/maps/-/CDu~KZVJ" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ул. Партизанская, 40 | ул. Попова, 161
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>DaVinci</h3>
+          <p>Сеть стоматологических клиник в Барнауле. Создаём улыбки, которым доверяют.</p>
+        </div>
+        
+        <div class="footer-contacts">
+          <h4>Контакты</h4>
+          <a href="tel:+73852546687">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +7 (3852) 54-66-87
+          </a>
+          <a href="https://yandex.ru/maps/-/CDu~KZVJ" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            ул. Партизанская, 40
+          </a>
+          <a href="https://yandex.ru/maps/-/CDu~KZVJ" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            ул. Попова, 161
+          </a>
+        </div>
+        
+        <div class="footer-nav">
+          <h4>Услуги</h4>
+          <ul>
+            <li><a href="#services">Имплантация</a></li>
+            <li><a href="#services">Виниры и коронки</a></li>
+            <li><a href="#services">Лечение под седацией</a></li>
+            <li><a href="#services">Детская стоматология</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>© 2026 Сеть стоматологий DaVinci, Барнаул. Все права защищены.<br>
+        <a href="#">Политика конфиденциальности</a> | <a href="#">Договор оферты</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MOBILE STICKY CTA ===== -->
+  <div class="mobile-cta" id="mobileCta">
+    <a href="tel:+73852546687" class="btn btn-phone">📞 Позвонить</a>
+    <a href="#consultation" class="btn btn-primary">💬 Записаться</a>
+  </div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ===== FADE-IN ON SCROLL =====
+    const fadeElements = document.querySelectorAll('.fade-in');
+    
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    
+    fadeElements.forEach(el => observer.observe(el));
+    
+    // ===== FAQ ACCORDION =====
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        const isActive = item.classList.contains('active');
+        
+        // Close all
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        
+        // Toggle current
+        if (!isActive) item.classList.add('active');
+      });
+    });
+    
+    // ===== MOBILE CTA SHOW ON SCROLL =====
+    const mobileCta = document.getElementById('mobileCta');
+    let lastScroll = 0;
+    
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 400 && currentScroll > lastScroll) {
+        mobileCta.classList.add('visible');
+      } else {
+        mobileCta.classList.remove('visible');
+      }
+      
+      lastScroll = currentScroll;
+    }, { passive: true });
+    
+    // ===== SMOOTH ANCHOR SCROLL =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          
+          // Close mobile CTA after click
+          mobileCta.classList.remove('visible');
+        }
+      });
+    });
+    
+    // ===== PHONE CLICK TRACKING =====
+    document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+      link.addEventListener('click', function() {
+        console.log('Phone clicked:', this.href);
+      });
+    });
+  </script>
+</body>
+</html>
